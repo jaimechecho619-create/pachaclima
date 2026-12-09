@@ -20,7 +20,7 @@ import alertas as A
 from motor import Downscaler, P
 
 APP = Path(__file__).resolve().parent
-st.set_page_config(page_title="Qasa Alerta · heladas a 3 km", page_icon="❄️", layout="wide")
+st.set_page_config(page_title="Qasa Alerta · heladas a 3 km", page_icon=str(Path(__file__).resolve().parent / "logo.png"), layout="wide")
 
 
 # ----------------------------------------------------------------------------- datos y modelo
@@ -56,7 +56,8 @@ def correr_modelo(X, times, max_redes, desde, horas):
 
 
 # ----------------------------------------------------------------------------- barra lateral
-st.sidebar.title("❄️ Qasa Alerta")
+st.sidebar.image(str(APP / "logo.png"), width=72)
+st.sidebar.title("PachaClima")
 st.sidebar.caption("Alertas de helada a 3 km para agricultores del Callejón de Huaylas y Conchucos")
 fuente = st.sidebar.radio("Pronóstico de entrada", ["GFS actual (Open-Meteo)", "Demo: ola de frío 17-20 jul 2024"])
 horas = st.sidebar.select_slider("Horizonte", options=[24, 48, 72], value=48, format_func=lambda h: f"{h} horas")
@@ -87,7 +88,7 @@ static = cargar_modelo(n_redes).static
 tab = A.tabla_distritos(Y, tp, static, umbral, Ygfs=G)
 
 # ----------------------------------------------------------------------------- encabezado
-st.title("❄️ Qasa Alerta · ¿Va a helar en mi chacra?")
+st.title("PachaClima · ¿Va a helar en mi chacra?")
 ini, fin = A.a_lima(tp[0]), A.a_lima(tp[-1])
 st.caption(f"Pronóstico del {A.fmt_hora(ini)} al {A.fmt_hora(fin)} (hora de Perú) · cultivo: **{cultivo}** "
            f"(umbral {umbral:+.1f} °C) · {n_usadas} redes · {seg:.0f} s de cálculo")
