@@ -65,8 +65,8 @@ horas = st.sidebar.select_slider("Horizonte", options=[24, 48, 72], value=48, fo
 cultivo = st.sidebar.selectbox("Cultivo", list(A.CULTIVOS))
 umbral = st.sidebar.number_input("Umbral de daño (°C)", value=float(A.CULTIVOS[cultivo]), step=0.5,
                                  help="Temperatura a 2 m desde la que el cultivo sufre daño. Valor referencial: ajústalo.")
-n_redes = st.sidebar.slider("Redes del ensamble", 1, 35, 10,
-                            help="Más redes = más precisión y más tiempo de cálculo (≈1 s por red en CPU).")
+n_redes = st.sidebar.slider("Redes del ensamble", 1, 35, 35,
+                            help="35 redes = el ensamble del submission de Kaggle (≈1 s por red en CPU). Menos redes = más rápido.")
 
 # ----------------------------------------------------------------------------- correr
 en_vivo = fuente.startswith("GFS")
