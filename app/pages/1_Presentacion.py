@@ -7,4 +7,5 @@ import streamlit.components.v1 as components
 st.set_page_config(page_title="PachaClima · presentación", page_icon="❄️", layout="wide")
 html = (Path(__file__).resolve().parents[2] / "docs" / "index.html").read_text(encoding="utf-8")
 html = html.replace('<a class="btn" id="lnk-', '<a target="_blank" class="btn" id="lnk-')
-components.html(html, height=5200, scrolling=True)
+html = html.replace('</head>', '<style>.hero{min-height:auto!important}</style></head>', 1)
+components.html(html, height=900, scrolling=True)
