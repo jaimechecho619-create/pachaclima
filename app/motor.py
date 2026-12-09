@@ -33,6 +33,7 @@ P.SIN_DIA = True
 
 # Pesos publicados en Kaggle (salida del notebook de exportación). Orden: una red por familia primero.
 DATASET_PESOS = os.environ.get("PACHACLIMA_PESOS", "jaimerios2110/pachaclima-modelo")
+NOTEBOOK_PESOS = "jaimerios2110/notebook5ea2d2de41"
 REDES = ["A", "F", "K", "P", "U", "k", "p", "J", "N", "t",
          "B", "G", "L", "Q", "W", "l", "q", "C", "H", "M", "R", "X", "m", "r",
          "D", "I", "O", "S", "Y", "n", "s", "E", "T", "Z", "o"]
@@ -46,7 +47,12 @@ def descargar_pesos(carpeta, n):
         nombre = f"unet_notebooks_UNet_{r}.pt"
         destino = carpeta / nombre
         if not destino.exists():
-            p = kagglehub.dataset_download(DATASET_PESOS, path=f"producto/models/{nombre}")
+            ruta = f"producto/models/{nombre}"
+            try:
+                p = kagglehub.dataset_download(DATASET_PESOS, path=ruta)
+            except Exception:
+                # Respaldo: la salida pública del notebook que exportó los pesos
+                p = kagglehub.notebook_output_download(NOTEBOOK_PESOS, path=ruta)
             shutil.copy(p, destino)
     return sorted(carpeta.glob("unet_*.pt"), key=lambda f: REDES.index(f.stem.rsplit("_", 1)[-1]) if f.stem.rsplit("_", 1)[-1] in REDES else 99)
 
