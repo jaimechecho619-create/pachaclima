@@ -1,7 +1,7 @@
 # Reporte del producto · NoTeX
 
 **Integrantes:** _completar_
-**Producto:** PachaClima — app Streamlit (`streamlit run app/app.py`, enlace público: _pendiente_) y página `web/index.html`
+**Producto:** PachaClima — app https://pachaclima.streamlit.app y página `web/index.html`
 **Video pitch:** _pendiente_
 
 ---

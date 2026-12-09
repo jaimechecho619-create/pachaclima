@@ -4,8 +4,8 @@
 
 PachaClima convierte el pronóstico global **GFS (≈27 km)** en mapas de **3 km** de humedad, temperatura y viento para la Cordillera Blanca (Áncash) con un ensamble de U-Nets, y los traduce en **alertas de helada por distrito y por cultivo**, con un mensaje listo para WhatsApp o radio en español y quechua.
 
-- **App (Streamlit):** `streamlit run app/app.py` · enlace público: _pendiente_
-- **Página del producto:** [`web/index.html`](web/index.html) (un solo archivo, se abre en cualquier navegador)
+- **App (Streamlit):** https://pachaclima.streamlit.app (o en local: `streamlit run app/app.py`)
+- **Página del producto:** https://jaimechecho619-create.github.io/pachaclima/ (código en `docs/index.html`)
 - **Video pitch:** _pendiente_
 - **Integrantes:** _completar_
 
