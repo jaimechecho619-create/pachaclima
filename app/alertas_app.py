@@ -57,6 +57,8 @@ def correr_modelo(X, times, max_redes, desde, horas):
 # ----------------------------------------------------------------------------- barra lateral
 st.sidebar.image(str(APP / "logo.png"), width=72)
 st.sidebar.title("PachaClima")
+idioma = st.sidebar.radio("Idioma / Simi", ["Español", "Runasimi (quechua)"], horizontal=True)
+QU = idioma.startswith("Runasimi")
 st.sidebar.caption("Alertas de helada a 3 km para agricultores del Callejón de Huaylas y Conchucos")
 fuente = st.sidebar.radio("Pronóstico de entrada", ["GFS actual (Open-Meteo)", "Demo: ola de frío 17-20 jul 2024"])
 horas = st.sidebar.select_slider("Horizonte", options=[24, 48, 72], value=48, format_func=lambda h: f"{h} horas")
@@ -87,7 +89,7 @@ static = cargar_modelo(n_redes).static
 tab = A.tabla_distritos(Y, tp, static, umbral, Ygfs=G)
 
 # ----------------------------------------------------------------------------- encabezado
-st.title("PachaClima · ¿Va a helar en mi chacra?")
+st.title("PachaClima · ¿Chakraykiman qasa chayamunqachu?" if QU else "PachaClima · ¿Va a helar en mi chacra?")
 ini, fin = A.a_lima(tp[0]), A.a_lima(tp[-1])
 st.caption(f"Pronóstico del {A.fmt_hora(ini)} al {A.fmt_hora(fin)} (hora de Perú) · cultivo: **{cultivo}** "
            f"(umbral {umbral:+.1f} °C) · {n_usadas} redes · {seg:.0f} s de cálculo")
@@ -129,20 +131,29 @@ with col_mapa:
     st.caption("Curvas grises: altitud cada 1000 m (3000-6000 m). Puntos: capitales de distrito coloreadas por nivel de riesgo.")
 
 with col_tabla:
-    st.subheader("Riesgo por distrito")
+    st.subheader("Llaqtakunapa qasa willakuy" if QU else "Riesgo por distrito")
     vis = tab[["Distrito", "Altitud_m", "Nivel", "Tmin_C", "Tmin_GFS_C", "Hora_mas_fria", "Horas_bajo_umbral"]].rename(columns={
         "Altitud_m": "Altitud (m)", "Tmin_C": "Mín. 3 km (°C)", "Tmin_GFS_C": "Mín. GFS (°C)",
         "Hora_mas_fria": "Hora más fría", "Horas_bajo_umbral": "Horas < umbral"})
-    st.dataframe(vis.style.apply(lambda s: [f"background-color: {A.color_nivel(v)}; color: white" for v in s], subset=["Nivel"]),
+    colores = vis["Nivel"].map(A.color_nivel).tolist()
+    if QU:
+        vis = vis.assign(Nivel=vis["Nivel"].map(A.NIVEL_QU))
+    st.dataframe(vis.style.apply(lambda s: [f"background-color: {c}; color: white" for c in colores], subset=["Nivel"]),
                  hide_index=True, width="stretch", height=520)
     st.download_button("⬇️ Descargar reporte (CSV)", tab.drop(columns=["i", "j"]).to_csv(index=False).encode("utf-8"),
                        file_name="qasa_alerta_distritos.csv", mime="text/csv")
 
-    st.subheader("Mensaje para el distrito")
+    st.subheader("Llaqtapaq willakuy" if QU else "Mensaje para el distrito")
     d = st.selectbox("Distrito", tab["Distrito"].tolist())
     fila = tab.set_index("Distrito").loc[d].to_dict() | {"Distrito": d}
-    st.text_area("Español (WhatsApp / radio)", A.mensaje_es(fila, cultivo), height=110)
-    st.text_area("Quechua ancashino (borrador, revisar con un hablante local)", A.mensaje_qu(fila), height=70)
+    msg_qu, msg_es = A.mensaje_qu(fila, cultivo), A.mensaje_es(fila, cultivo)
+    if QU:
+        st.text_area("Runasimi (WhatsApp / radio)", msg_qu, height=130)
+        st.text_area("Castellano", msg_es, height=110)
+    else:
+        st.text_area("Español (WhatsApp / radio)", msg_es, height=110)
+        st.text_area("Quechua ancashino", msg_qu, height=130)
+    st.caption("Runasimi: traducción referencial, por validar con hablantes de Áncash antes de difundir.")
 
 # ----------------------------------------------------------------------------- serie del distrito
 st.subheader(f"Hora por hora en {d}")

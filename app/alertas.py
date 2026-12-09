@@ -103,9 +103,21 @@ def mensaje_es(fila, cultivo):
             f"{fila['Horas_bajo_umbral']} h bajo el umbral. Qué hacer: {fila['Que_hacer']}")
 
 
-def mensaje_qu(fila):
-    """Versión corta en quechua ancashino (plantilla; revisar con un hablante local antes de difundir)."""
+NIVEL_QU = {"Helada fuerte": "Sinchi qasa", "Helada": "Qasa", "Vigilancia": "Qawapakuy", "Sin riesgo": "Mana qasa"}
+ACCIONES_QU = {
+    "Helada fuerte": "Tardinnaw chakrata llapsalla qarpay, almacigokunata, malta tarpuykunata qatay, kallpasqata pallay, uywakunata wasiman qatiy.",
+    "Helada": "Tardinnaw chakrata llapsalla qarpay; almacigokunata, yuyukunata frazadawan ichuwan qatay, manaraq 6 tardi kaptin.",
+    "Vigilancia": "Tardi willakuyta qaway; qatanakunata yakutapis listuta charay.",
+    "Sin riesgo": "Imaypis kaqllam llamkay.",
+}
+
+
+def mensaje_qu(fila, cultivo=""):
+    """Willakuy en quechua ancashino (traducción referencial; validar con hablantes locales antes de difundir)."""
+    c = cultivo.lower()
     if fila["Nivel"] == "Sin riesgo":
-        return f"Qasa Willakuy · {fila['Distrito']}: manam qasa kanqatsu."
-    return (f"Qasa Willakuy · {fila['Distrito']}: {fila['Hora_mas_fria']} tutapa qasa kanqa "
-            f"({fila['Tmin_C']} °C). Chakraykita waqaychay.")
+        return (f"PachaClima · Qasa Willakuy · {fila['Distrito']}: kay punchawkunaqa manam qasa kanqatsu {c}paq. "
+                f"Aswan chiri: {fila['Tmin_C']} °C.")
+    return (f"⚠️ PachaClima · Qasa Willakuy · {fila['Distrito']} ({fila['Altitud_m']} m): "
+            f"{NIVEL_QU[fila['Nivel']].upper()} {c}paq. {fila['Hora_mas_fria']} tutapa qasa kanqa "
+            f"({fila['Tmin_C']} °C), {fila['Horas_bajo_umbral']} hora chiri. Ima ruranapaq: {ACCIONES_QU[fila['Nivel']]}")
