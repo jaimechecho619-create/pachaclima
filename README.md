@@ -7,7 +7,7 @@ PachaClima convierte el pronóstico global **GFS (≈27 km)** en mapas de **3 km
 - **Página del producto:** https://pachaclima.streamlit.app
 - **App de alertas:** https://pachaclima.streamlit.app/alertas (o en local: `streamlit run app/app.py`)
 - **Video pitch:** _pendiente_
-- **Integrantes:** _completar_
+- **Integrantes (equipo NoTeX):** Jaime Rios Chiuca, Felix Moises Huaman Llanos, Gabriel Briceño Ypanaque, Astrid Sanchez Gonzales
 
 ## Cómo ejecutarlo
 

@@ -1,6 +1,6 @@
 # Reporte del producto · NoTeX
 
-**Integrantes:** _completar_
+**Integrantes:** Jaime Rios Chiuca, Felix Moises Huaman Llanos, Gabriel Briceño Ypanaque, Astrid Sanchez Gonzales
 **Producto:** PachaClima — https://pachaclima.streamlit.app (página) y https://pachaclima.streamlit.app/alertas (app de alertas)
 **Video pitch:** _pendiente_
 
