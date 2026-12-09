@@ -76,6 +76,12 @@ except Exception as e:  # sin internet o límite de la API
     en_vivo = False
 times = np.asarray(times).astype(str)
 desde = pd.Timestamp.utcnow().tz_localize(None).floor("h") if en_vivo else pd.Timestamp("2000-01-01")
+try:
+    cargar_modelo(n_redes)
+except Exception as e:
+    st.error("No se pudieron cargar los pesos del modelo. Copia los archivos unet_*.pt en models/ o publica el dataset "
+             f"de Kaggle jaimerios2110/pachaclima-modelo. Detalle: {type(e).__name__}: {e}")
+    st.stop()
 Y, tp, G, seg, n_usadas = correr_modelo(X, times, n_redes, str(desde), horas)
 static = cargar_modelo(n_redes).static
 tab = A.tabla_distritos(Y, tp, static, umbral, Ygfs=G)
